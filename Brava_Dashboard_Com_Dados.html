@@ -1,0 +1,75 @@
+
+<!DOCTYPE html><html><head>
+<meta charset='utf-8'>
+<link href='https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap' rel='stylesheet'>
+<script src='https://cdn.jsdelivr.net/npm/chart.js'></script>
+<style>
+body{margin:0;background:#050505;color:#fff;font-family:Montserrat}
+.header{padding:30px;background:linear-gradient(180deg,#2a0000,#050505)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:20px}
+.card,.panel{background:#101010;border:1px solid #222;border-radius:20px;padding:20px;box-shadow:0 0 30px rgba(212,0,0,.12)}
+.metric{font-size:34px;font-weight:700}
+.wrap{display:grid;grid-template-columns:2fr 1fr;gap:20px;padding:0 20px 20px}
+table{width:100%;border-collapse:collapse} td,th{padding:8px;border-bottom:1px solid #222}
+#modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);padding:30px;overflow:auto}
+button{background:#d40000;color:#fff;border:0;padding:10px 15px;border-radius:10px}
+</style></head><body>
+<div class='header'><h1>AGÊNCIA BRAVA • Dashboard Executivo</h1></div>
+
+<div class='grid'>
+<div class='card'><div>Receita Mensal</div><div class='metric'>R$ 17,800</div></div>
+<div class='card'><div>Clientes Ativos</div><div class='metric'>10</div></div>
+<div class='card'><div>Ticket Médio</div><div class='metric'>R$ 1,780</div></div>
+<div class='card'><div>Segmentos</div><div class='metric'>8</div></div>
+</div>
+
+<div class='wrap'>
+<div class='panel'><h3>Despesas Mensais</h3><canvas id='bar'></canvas><p>Clique em uma barra para ver os detalhes.</p></div>
+<div class='panel'><h3>Faturamento por Segmento</h3><canvas id='pie'></canvas></div>
+</div>
+
+<div class='wrap'>
+<div class='panel'>
+<h3>Carteira de Clientes</h3>
+<div style='max-height:400px;overflow:auto'>
+<table>
+<tr><th>Cliente</th><th>Segmento</th><th>Mensalidade</th></tr>
+<tr><td>Picoli Multimarcas</td><td>Automotivo</td><td>R$ 1,500</td></tr><tr><td>AMA Paisagismo</td><td>Arquitetura</td><td>R$ 2,000</td></tr><tr><td>JL Multimarcas</td><td>Automotivo</td><td>R$ 1,500</td></tr><tr><td>Auto Haus</td><td>Automotivo</td><td>R$ 1,500</td></tr><tr><td>Automação na Núvem</td><td>Tecnologia</td><td>R$ 1,400</td></tr><tr><td>Kino + Éden</td><td>Terceirização</td><td>R$ 1,000</td></tr><tr><td>Chalés dos Sonhos</td><td>Imobiliário</td><td>R$ 1,800</td></tr><tr><td>Dra. Luana Diamante</td><td>Médico</td><td>R$ 2,300</td></tr><tr><td>Montclar Capital</td><td>Financeiro</td><td>R$ 1,800</td></tr><tr><td>Jeffrey Chiquini</td><td>Política</td><td>R$ 3,000</td></tr>
+</table></div></div>
+
+<div class='panel'>
+<h3>Top 10 Clientes</h3>
+<table>
+<tr><td>Jeffrey Chiquini</td><td>R$ 3,000</td></tr><tr><td>Dra. Luana Diamante</td><td>R$ 2,300</td></tr><tr><td>AMA Paisagismo</td><td>R$ 2,000</td></tr><tr><td>Chalés dos Sonhos</td><td>R$ 1,800</td></tr><tr><td>Montclar Capital</td><td>R$ 1,800</td></tr><tr><td>Picoli Multimarcas</td><td>R$ 1,500</td></tr><tr><td>JL Multimarcas</td><td>R$ 1,500</td></tr><tr><td>Auto Haus</td><td>R$ 1,500</td></tr><tr><td>Automação na Núvem</td><td>R$ 1,400</td></tr><tr><td>Kino + Éden</td><td>R$ 1,000</td></tr>
+</table>
+</div>
+</div>
+
+<div id='modal'><div id='conteudo'></div></div>
+
+<script>
+const detalhes={"FEVEREIRO": [{"item": "Pagamento Jo\u00e3o", "valor": 1800.0}, {"item": "Pagamento Lucas", "valor": 1500.0}, {"item": "Ajuda de Custos Jo\u00e3o", "valor": 300.0}, {"item": "Luz", "valor": 109.0}, {"item": "Cart\u00e3o de Cr\u00e9dito Brava", "valor": 243.0}, {"item": "Condom\u00ednio", "valor": 229.0}, {"item": "Aluguel", "valor": 2000.0}, {"item": "Editor de V\u00eddeo ", "valor": 450.0}, {"item": "Internet", "valor": 109.0}], "MAR\u00c7O": [{"item": "Pagamento Jo\u00e3o", "valor": 1800.0}, {"item": "Pagamento Lucas", "valor": 1500.0}, {"item": "Ajuda de Custos Jo\u00e3o", "valor": 300.0}, {"item": "Luz", "valor": 109.0}, {"item": "Cart\u00e3o de Cr\u00e9dito Brava", "valor": 243.0}, {"item": "Condom\u00ednio", "valor": 250.0}, {"item": "Aluguel", "valor": 2000.0}, {"item": "Editor de V\u00eddeo ", "valor": 900.0}, {"item": "Internet", "valor": 109.0}], "ABRIL": [{"item": "Pagamento Jo\u00e3o", "valor": 1800.0}, {"item": "Pagamento Lucas", "valor": 1500.0}, {"item": "Ajuda de Custos Jo\u00e3o", "valor": 300.0}, {"item": "Luz", "valor": 190.0}, {"item": "Cart\u00e3o de Cr\u00e9dito Brava", "valor": 243.0}, {"item": "Condom\u00ednio", "valor": 250.0}, {"item": "Aluguel", "valor": 2000.0}, {"item": "Editor de V\u00eddeo ", "valor": 375.0}, {"item": "Internet", "valor": 109.0}], "MAIO": [{"item": "Pagamento Jo\u00e3o", "valor": 1800.0}, {"item": "Pagamento Lucas", "valor": 1500.0}, {"item": "Ajuda de Custos Jo\u00e3o", "valor": 300.0}, {"item": "Luz", "valor": 109.0}, {"item": "Cart\u00e3o de Cr\u00e9dito Brava", "valor": 243.0}, {"item": "Condom\u00ednio", "valor": 250.0}, {"item": "Aluguel", "valor": 2000.0}, {"item": "Webdesigner", "valor": 500.0}, {"item": "Internet", "valor": 109.0}], "JUNHO": [{"item": "Pagamento Gustavo", "valor": 2200.0}, {"item": "Pagamento Lucas", "valor": 1500.0}, {"item": "Luz", "valor": 109.0}, {"item": "Cart\u00e3o de Cr\u00e9dito Brava", "valor": 243.0}, {"item": "Condom\u00ednio", "valor": 250.0}, {"item": "Aluguel", "valor": 2000.0}, {"item": "Internet", "valor": 109.0}]};
+const meses=["FEVEREIRO", "MAR\u00c7O", "ABRIL", "MAIO", "JUNHO"];
+const totais=[6740.0, 7211.0, 6767.0, 6811.0, 6411.0];
+
+new Chart(bar,{
+type:'bar',
+data:{labels:meses,datasets:[{data:totais}]},
+options:{
+onClick:(e,el)=>{
+if(!el.length)return;
+let m=meses[el[0].index];
+let h='<button onclick="modal.style.display=\'none\'">Fechar</button><h2>'+m+'</h2><table>';
+detalhes[m].forEach(i=>h+='<tr><td>'+i.item+'</td><td>R$ '+i.valor.toFixed(2)+'</td></tr>');
+h+='</table>';
+conteudo.innerHTML=h; modal.style.display='block';
+}
+}
+});
+
+new Chart(pie,{
+type:'doughnut',
+data:{labels:["Automotivo", "Pol\u00edtica", "M\u00e9dico", "Arquitetura", "Financeiro", "Imobili\u00e1rio", "Tecnologia", "Terceiriza\u00e7\u00e3o"],datasets:[{data:[4500.0, 3000.0, 2300.0, 2000.0, 1800.0, 1800.0, 1400.0, 1000.0]}]},
+});
+</script>
+</body></html>
